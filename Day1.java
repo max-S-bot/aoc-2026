@@ -12,5 +12,6 @@ class Day1_1 {
         var list = new ArrayList<>(map.entrySet().stream().toList());
         list.sort((x, y) -> y.getValue() - x.getValue());
         IO.println(list.subList(0, 3).stream().mapToInt(id -> Integer.parseInt(id.getKey())).reduce(1, (a, c) -> a*c));
+        IO.println(list.subList(list.size() - 3, list.size()).stream().mapToInt(id -> Integer.parseInt(id.getKey())).reduce(1, (a, c) -> a*c));
     }
 }
