@@ -27,7 +27,7 @@ class Day2 {
                     d = c;
                 }
             }
-            s += d + (map.get(key) -1) * 6;
+            s += d + (map.get(key) - 1) * 6;
             map.remove(key);
         }
         IO.println(s);
