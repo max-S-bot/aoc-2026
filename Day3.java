@@ -14,14 +14,15 @@ class Day3 {
                         if (foo[i+k][j] + foo[i+k][j+k] + foo[i][j+k] == 3*'#')
                             n++;
         IO.println(n);
-        n = 0;
+        var s = 0l;
         for (int i = 0; i < foo.length; i++) 
             for (int j = 0; j < foo[0].length; j++)
                 if (foo[i][j] == '#')
-                    for (int k = 1; k < foo.length - i + foo[0].length - j - 2; k++)
+                    for (int k = 1; k <= foo.length + foo[0].length - 2; k++)
                         for (int l = 0; l <= k; l++)
-                            if (foo[i+l][j+k-l] + foo[i+k-l][j-k] + foo[i+k][j-l] == 3*'#')
-                                n++;
-        IO.println(n);
+                            if (i+k < foo.length && j+k-l < foo[0].length && j-l >= 0)
+                                if (foo[i+l][j+k-l] + foo[i+k-l][j-l] + foo[i+k][j+k-2*l] == 3*'#')
+                                    s++;
+        IO.println(s-n);
     }
 }
