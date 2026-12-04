@@ -16,10 +16,10 @@ class Day4 {
                     else if (s[j % i] != l.charAt(j) && l.charAt(j) != '?')
                         continue out;
                 n += i;
-                IO.println(i);
-                IO.println(new String(s));
                 break out;
             }
         IO.println(n);
+        var s = foo.stream().reduce("", (a, c) -> a + c);
+        IO.println(s.length());
     }
 }
