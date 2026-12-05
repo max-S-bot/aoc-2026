@@ -7,31 +7,16 @@ class Day5 {
     
     static void main() throws IOException {
         var foo = Files.readString(Path.of("data/day5.txt")).split(" ");
-        var set = new HashSet<Long>(Set.of(0l));
-        for (int i = 0; i < foo.length; i++)
-            for (int j = 0; j < foo.length; j++)
-                for (int k = 0; k < foo.length; k++)
-                    for (int l = 0; l < 6; l++)
-                        set.add(apply(apply(apply(0, 
-                            l < 2 ? foo[i] : l < 4 ? foo[j] : foo[k]), 
-                            l == 0 || l == 5 ? foo[j] : l == 1 || l == 3 ? foo[k] : foo[i]),
-                            l == 0 || l == 2 ? foo[k] : l == 1 || l == 4 ? foo[j] : foo[i]));
-        for (int i = 0; i < foo.length; i++)
-            for (int j = 0; j < foo.length; j++) {
-                set.add(apply(apply(0, foo[i]), foo[j]));
-                set.add(apply(apply(0, foo[j]), foo[i]));
-            }
-        for (int i = 0; i < foo.length; i++)
-            set.add(apply(0, foo[i]));
-        IO.println(set.stream().mapToLong(n -> n).sum());
+        var set = new HashSet<>(Set.of(0l));
         var bar = new HashSet<>(set);
-        int j = 0;
-        do {
+        for (int j = 0; j < 3 || bar.size() != set.size(); j++) {
+            if (j == 3) 
+                IO.println(bar.stream().mapToLong(n -> n).sum());
             set = new HashSet<>(bar);
             for (var i : foo) 
                 for (var n : set)
                     bar.add(apply(n, i));
-        } while (bar.size() != set.size());
+        }
         IO.println(bar.stream().mapToLong(n -> n).sum());
     }
 
