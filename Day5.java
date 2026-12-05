@@ -7,12 +7,12 @@ class Day5 {
     
     static void main() throws IOException {
         var foo = Files.readString(Path.of("data/day5.txt")).split(" ");
-        var set = new HashSet<>(Set.of(0l));
+        var set = Set.of(0l);
         var bar = new HashSet<>(set);
         for (int j = 0; j < 3 || bar.size() != set.size(); j++) {
             if (j == 3) 
                 IO.println(bar.stream().mapToLong(n -> n).sum());
-            set = new HashSet<>(bar);
+            set = Set.copyOf(bar);
             for (var i : foo) 
                 for (var n : set)
                     bar.add(apply(n, i));
