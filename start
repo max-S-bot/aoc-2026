@@ -1,7 +1,18 @@
 #!/bin/bash
 
-day="$(($(TZ='America/New_York' date | awk '{print $3}')+1))"
+day="$(($(date | awk '{print $3}')+1))"
 
-couch "Day$day.java"
+echo "import java.nio.file.Files; 
+import java.nio.file.Path;
+import java.io.IOException;
 
-couch "data/day$day.txt"
+class Day$day {
+    static void main() throws IOException {
+        var foo = Files.lines(Path.of(\"data/day$day.txt\"));
+
+    }
+}" > "Day$day.java"
+
+touch "data/day$day.txt"
+code "data/day$day.txt"
+code "Day$day.java"
