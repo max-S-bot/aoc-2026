@@ -21,7 +21,7 @@ class Day10 {
         visited.add(point(i, j));
         var min = grid.length * grid[0].length();
         for (var p : new point[]{point(i - 1, j), point(i + 1, j), point(i, j - 1), point(i, j + 1)})
-            if (!visited.contains(p) && p.i() >= 0 && p.i() < grid.length && p.j() >= 0 && p.j() < grid[0].length()) 
+            if (!visited.contains(p)) 
                 if (grid[p.i()].charAt(p.j()) == 'S')
                     return 1;
                 else if (grid[p.i()].charAt(p.j()) == '.')
