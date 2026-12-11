@@ -7,14 +7,17 @@ import java.util.*;
 class Day10 {
     static void main() throws IOException {
         var foo = Files.readString(Path.of("data/day10.txt")).split("\n\n");
-        IO.println(Arrays.stream(foo).map(r -> r.split("\n")).mapToLong(r -> { 
+        var p = 1l;
+        for (var r : foo) {
+            var grid = r.split("\n");
             var n = 0l;
-            for (int i = 0; i < r.length; i++)
-                for (int j = 0; j < r[0].length(); j++)
-                    if (r[i].charAt(j) == '@')
-                        n += find(r, new HashSet<>(), i, j);
-            return n;
-        }).reduce(1, (a, c) -> a * c));
+            for (int i = 0; i < grid.length; i++)
+                for (int j = 0; j < grid[0].length(); j++)
+                    if (grid[i].charAt(j) == '@')
+                        n += find(grid, new HashSet<>(), i, j);
+            p *= n;
+        }
+        IO.println(p);
     }
     
     static int find(String[] grid, Set<point> visited, int i, int j) {
