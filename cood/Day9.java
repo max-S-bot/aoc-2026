@@ -5,7 +5,7 @@ import java.util.*;
 
 class Day9 {
     static void main() throws IOException {
-        var foo = Files.lines(Path.of("data/day9.txt")).map(String::toCharArray).toArray(char[][]::new);
+        var foo = Files.lines(Path.of("../data/day9.txt")).map(String::toCharArray).toArray(char[][]::new);
         var top = Set.of('-', 'L', 'J', '#');
         var lef = Set.of('|', '7', 'J', '#');
         var bot = Set.of('-', '7', 'F', '#');

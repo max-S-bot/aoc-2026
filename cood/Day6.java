@@ -5,7 +5,7 @@ import java.util.*;
 
 class Day6 {
     static void main() throws IOException {
-        var foo = Files.readAllLines(Path.of("data/day6.txt"));
+        var foo = Files.readAllLines(Path.of("../data/day6.txt"));
         var map = new HashMap<Integer, Set<Integer>>();
         for (var l : foo) {
             var splat = l.split("-");

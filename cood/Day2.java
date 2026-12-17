@@ -5,7 +5,7 @@ import java.util.*;
 
 class Day2 {
     static void main() throws IOException {
-        var foo = Files.readString(Path.of("data/day2.txt"));
+        var foo = Files.readString(Path.of("../data/day2.txt"));
         var str = "roygbv";
         var idx = 0L;
         for (int i = 0; i < foo.length(); i++)  

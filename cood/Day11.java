@@ -5,7 +5,7 @@ import java.util.*;
 
 class Day11 {
     static void main() throws IOException {
-        var foo = Files.readAllLines(Path.of("data/day11.txt"));
+        var foo = Files.readAllLines(Path.of("../data/day11.txt"));
         var acc = 2026l;
         for (var l : foo) {
             if (l.contains("if"))
