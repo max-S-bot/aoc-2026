@@ -4,7 +4,7 @@ import java.nio.file.Path;
 
 class Day3 {
     static void main() throws IOException {
-        var foo = Files.lines(Path.of("../data/day3.txt")).map(String::toCharArray).toArray(char[][]::new);
+        var foo = Files.lines(Path.of("data/day3.txt")).map(String::toCharArray).toArray(char[][]::new);
         var n = 0L;
         for (int i = 0; i < foo.length; i++) 
             for (int j = 0; j < foo[0].length; j++)

@@ -6,7 +6,7 @@ import java.util.*;
 class Day5 {
     
     static void main() throws IOException {
-        var foo = Files.readString(Path.of("../data/day5.txt")).split(" ");
+        var foo = Files.readString(Path.of("data/day5.txt")).split(" ");
         var set = Set.of(0l);
         var bar = new HashSet<>(set);
         for (int j = 0; j < 3 || bar.size() != set.size(); j++) {

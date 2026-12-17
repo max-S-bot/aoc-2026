@@ -4,7 +4,7 @@ import java.nio.file.Path;
 
 class Day4 {
     static void main() throws IOException {
-        var foo = Files.readAllLines(Path.of("../data/day4.txt"));
+        var foo = Files.readAllLines(Path.of("data/day4.txt"));
         var n = 0l;
         for (var bar : foo) n += foo(bar);
         IO.println(n);

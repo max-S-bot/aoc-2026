@@ -6,7 +6,7 @@ import java.util.*;
 
 class Day10 {
     static void main() throws IOException {
-        var foo = Files.readString(Path.of("../data/day10.txt")).split("\n\n");
+        var foo = Files.readString(Path.of("data/day10.txt")).split("\n\n");
         var p = 1l;
         for (var r : foo) {
             var grid = r.split("\n");

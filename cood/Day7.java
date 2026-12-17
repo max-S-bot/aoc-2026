@@ -5,7 +5,7 @@ import java.util.*;
 
 class Day7 {
     static void main() throws IOException {
-        var foo = Files.lines(Path.of("../data/day7.txt")).map(l -> l.split(" is ")).toList();
+        var foo = Files.lines(Path.of("data/day7.txt")).map(l -> l.split(" is ")).toList();
         var map = new HashMap<String, String>();
         for (var l : foo)
             map.put(l[0], l[1]);

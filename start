@@ -8,7 +8,7 @@ import java.io.IOException;
 
 class Day$day {
     static void main() throws IOException {
-        var foo = Files.lines(Path.of(\"../data/day$day.txt\"));
+        var foo = Files.lines(Path.of(\"data/day$day.txt\"));
 
     }
 }" > "cood/Day$day.java"
