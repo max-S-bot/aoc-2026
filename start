@@ -11,8 +11,8 @@ class Day$day {
         var foo = Files.lines(Path.of(\"data/day$day.txt\"));
 
     }
-}" > "Day$day.java"
+}" > "cood/Day$day.java"
 
 touch "data/day$day.txt"
 code "data/day$day.txt"
-code "Day$day.java"
+code "cood/Day$day.java"

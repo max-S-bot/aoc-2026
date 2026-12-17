@@ -25,10 +25,14 @@ class Day6 {
         for (var k : ids)
             if (map.get(k).size() < 4)
                 per.add(k);
-        while (true) {
+        var grid = new int[n][n];
+        grid[46][29] = 1;
+        grid[28][58] = 2;
+        grid[55][34] = 3;
+        for (int i = 0; i < n / 2; i++) {
+            if (per.contains(2026))
+                IO.println(i);
             ids.removeAll(per);
-            if (ids.size() == 1)
-                break;
             for (var id : ids)
                 for (var e : map.get(id))
                     if (per.contains(e)) 

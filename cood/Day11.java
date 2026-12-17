@@ -26,13 +26,14 @@ class Day11 {
         }
         IO.println(acc);
         var accs = new HashSet<>(Set.of(2026l));
+        var temp = new HashSet<Long>();
         for (int i = foo.size() - 1; i >= 0; i--) {
             var l = foo.get(i);
             var min = l.indexOf(" - ");
             var plus = l.indexOf("+") + 2;
             var end = l.indexOf(" ", plus);
             var val = Long.parseLong(min != -1 ? l.substring(l.indexOf("=")+2, min) : l.substring(plus, end == -1 ? l.length() : end));
-            var temp = new HashSet<Long>();
+            temp.clear();
             for (var a : accs) {
                 var tent = (min != -1 ? val - a : a - val);
                 if (l.contains("if")) {
@@ -50,7 +51,9 @@ class Day11 {
                     }
                 } else temp.add(tent);
             }
-            accs = temp;
+            IO.println(i);
+            accs.clear();
+            accs.addAll(temp);
         }
         IO.println(accs.size());
     }
